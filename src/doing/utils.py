@@ -49,7 +49,7 @@ def shell_output(command: str) -> str:
     if verbose_shell():
         console.print(f"[bright_black]{command}[/bright_black]")
 
-    std_out = os.popen(command).read().rstrip()
+    std_out = subprocess.getoutput(command).rstrip()
     std_out = std_out.lstrip('"').rstrip('"')
     return std_out.strip()
 
@@ -170,8 +170,8 @@ def get_config(key: str = "", fallback: Any = None, envvar_prefix: str = "DOING_
         raise FileNotFoundError("Could not find the configuration file '.doing-cli-config.yml'")
 
     # Load the config file
-    with open(conf_path) as file:
-        conf: dict[str, Any] = yaml.load(file, Loader=yaml.FullLoader)
+    with open(conf_path, encoding="utf-8") as file:
+        conf: dict[str, Any] = yaml.safe_load(file) or {}
 
     # deprecations
     if key == "default_workitem_type":
@@ -379,7 +379,7 @@ def get_current_pr_id() -> int:
         return int(result[0].get("pullRequestId"))
 
 
-def validate_work_item_type(type: str) -> None:
+def validate_work_item_type(work_item_type: str) -> None:
     """
     Check if the work item is in the list of default work items.
 
@@ -409,9 +409,10 @@ def validate_work_item_type(type: str) -> None:
         "Risk",
     ]
 
-    if type not in default_work_items:
+    if work_item_type not in default_work_items:
         console.print(
-            f"[dark_orange3]>[/dark_orange3] Warning: '[cyan]{type}[/cyan]' is not in the list of default work items"
+            "[dark_orange3]>[/dark_orange3] Warning: "
+            f"'[cyan]{work_item_type}[/cyan]' is not in the list of default work items"
         )
 
 

@@ -11,7 +11,7 @@ CLI app to help speed up development on Azure DevOps, built on top of [Azure Dev
 
 ## Installation
 
-`doing` requires python 3.7+, [azure cli](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli) and the [devops extension](https://docs.microsoft.com/en-us/azure/devops/cli/?view=azure-devops). To install:
+`doing` requires Python 3.10+, [azure cli](https://docs.microsoft.com/en-us/cli/azure/install-azure-cli) and the [devops extension](https://docs.microsoft.com/en-us/azure/devops/cli/?view=azure-devops). To install:
 
 ```shell
 pip3 install doing-cli
