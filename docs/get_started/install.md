@@ -2,6 +2,8 @@
 
 ## Installing the tool
 
+`doing` supports Python 3.10 and newer.
+
 You can install the tool with
 
 <div class="termy">

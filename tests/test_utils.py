@@ -12,6 +12,7 @@ from doing.utils import (
     get_current_work_item_id,
     remove_special_chars,
     replace_user_aliases,
+    shell_output,
     to_snake_case,
 )
 
@@ -167,3 +168,8 @@ def test_get_current_work_item_id_fails_on_branch_without_workitem(
     with pytest.raises(SystemExit) as wrapped_exception:
         assert get_current_work_item_id() is None
     assert wrapped_exception.type == SystemExit
+
+
+def test_shell_output_strips_surrounding_quotes(mocker: MockerFixture) -> None:
+    mocker.patch("doing.utils.subprocess.getoutput", return_value='"hello"')
+    assert shell_output("echo hello") == "hello"
