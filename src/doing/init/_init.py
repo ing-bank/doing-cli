@@ -4,7 +4,7 @@ from urllib.parse import urlparse
 import yaml
 from rich.console import Console
 
-from doing.utils import run_command
+from doing.utils import CONFIG_FILE, LEGACY_CONFIG_FILE, run_command
 
 console = Console()
 
@@ -18,9 +18,10 @@ def cmd_init(reference_issue: str = ""):
     Args:
         reference_issue: URL of work item to use as reference
     """
-    if os.path.exists(".doing-cli-config.yml"):
-        console.print("File '.doing-cli-config.yml' already exists.")
-        return
+    for filename in (CONFIG_FILE, LEGACY_CONFIG_FILE):
+        if os.path.exists(filename):
+            console.print(f"File '{filename}' already exists.")
+            return
 
     if not reference_issue:
         required_params = {
@@ -30,11 +31,11 @@ def cmd_init(reference_issue: str = ""):
             "area": "",
             "iteration": "",
         }
-        with open(".doing-cli-config.yml", "w") as file:
+        with open(CONFIG_FILE, "w") as file:
             file.write("# doing cli configuration file\n")
             file.write("# docs: https://github.com/ing-bank/doing-cli\n\n")
             yaml.dump(required_params, file)
-            console.print("[dark_orange3]>[/dark_orange3] Created new .doing-cli-config.yml file")
+            console.print(f"[dark_orange3]>[/dark_orange3] Created new {CONFIG_FILE} file")
             console.print("\t[dark_orange3]>[/dark_orange3] Please fill in required parameters.")
         return
 
@@ -52,11 +53,11 @@ def cmd_init(reference_issue: str = ""):
     required_params["area"] = workitem.get("System.AreaPath")
     required_params["iteration"] = workitem.get("System.IterationPath")
 
-    with open(".doing-cli-config.yml", "w") as file:
+    with open(CONFIG_FILE, "w") as file:
         file.write("# doing cli configuration file\n")
         file.write("# docs: https://github.com/ing-bank/doing-cli\n\n")
         yaml.dump(required_params, file)
-        console.print("[dark_orange3]>[/dark_orange3] Create new .doing-cli-config.yml file")
+        console.print(f"[dark_orange3]>[/dark_orange3] Create new {CONFIG_FILE} file")
         console.print(
             f"\t[dark_orange3]>[/dark_orange3] Filled in required parameters using reference work item #{item_id}"
         )

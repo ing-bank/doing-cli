@@ -96,6 +96,10 @@ def get_repo_name() -> str:
     return repo_name
 
 
+CONFIG_FILE = ".doing-cli-config.yaml"
+LEGACY_CONFIG_FILE = ".doing-cli-config.yml"
+
+
 def _walk_to_root(path: str) -> Iterator[str]:
     """
     Yield directories starting from the given directory up to the root.
@@ -121,17 +125,13 @@ def find_dotfile() -> str:
     """
     Recursively search directories upwards for a specific file.
     """
-    filename = ".doing-cli-config.yml"
-    filename2 = ".doing-cli-config.yaml"
     path = os.getcwd()
 
     for dirname in _walk_to_root(path):
-        check_path = os.path.join(dirname, filename)
-        if os.path.isfile(check_path):
-            return check_path
-        check_path = os.path.join(dirname, filename2)
-        if os.path.isfile(check_path):
-            return check_path
+        for filename in (CONFIG_FILE, LEGACY_CONFIG_FILE):
+            check_path = os.path.join(dirname, filename)
+            if os.path.isfile(check_path):
+                return check_path
 
     return ""
 
@@ -167,7 +167,7 @@ def get_config(key: str = "", fallback: Any = None, envvar_prefix: str = "DOING_
     if not conf_path:
         if fallback is not None:
             return fallback
-        raise FileNotFoundError("Could not find the configuration file '.doing-cli-config.yml'")
+        raise FileNotFoundError(f"Could not find the configuration file '{CONFIG_FILE}' or '{LEGACY_CONFIG_FILE}'")
 
     # Load the config file
     with open(conf_path) as file:
@@ -198,7 +198,7 @@ def get_config(key: str = "", fallback: Any = None, envvar_prefix: str = "DOING_
         if fallback is not None:
             return fallback
 
-        msg = f"Your '.doing-cli-config.yml' configuration file does not contain an entry for '{key}'."
+        msg = f"Your configuration file does not contain an entry for '{key}'."
         msg += f"\nAlso no environment variable found with {envvar_prefix}{key}"
         raise ConfigurationError(msg)
 

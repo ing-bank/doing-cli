@@ -55,7 +55,7 @@ This is more convenient than manually finding the correct branchname and checkou
 
 ## Using aliases
 
-To avoid having to type the emailadresses of your teammates every time (which are case sensitive in Azure), you can setup aliases in your `.doing-cli-config.yml` (see also [config file](../config/config_file.md) reference):
+To avoid having to type the emailadresses of your teammates every time (which are case sensitive in Azure), you can setup aliases in your `.doing-cli-config.yaml` (see also [config file](../config/config_file.md) reference):
 
 === "using aliases"
 
@@ -63,7 +63,7 @@ To avoid having to type the emailadresses of your teammates every time (which ar
     doing pr create 146545 --reviewers "john jane"
     ```
 
-=== ".doing-cli-config.yml"
+=== ".doing-cli-config.yaml"
 
     ```yaml
     # ... other config items ...

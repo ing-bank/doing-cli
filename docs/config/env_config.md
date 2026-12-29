@@ -45,7 +45,7 @@ Some examples:
 
     1. Options set directly on the command list, f.e.: `doing list --state all`
     1. Options set as environment variable, f.e.: `export DOING_LIST_STATE=all`
-    1. Options set in the `.doing-cli-config.yml` file, f.e.: setting `DOING_LIST_STATE: all` under `defaults`
+    1. Options set in the `.doing-cli-config.yaml` file, f.e.: setting `DOING_LIST_STATE: all` under `defaults`
 
 
 ## Overwriting config file parameters

@@ -132,6 +132,22 @@ def test_me_alias() -> None:
     assert replace_user_aliases(text) == get_az_devop_user_email()
 
 
+def test_config_yaml_and_legacy_yml(tmp_path: Path) -> None:
+    """
+    Test the .yaml config is preferred and .yml still works.
+    """
+    config = {"organization": "my org"}
+
+    with working_directory(tmp_path):
+        with open(".doing-cli-config.yml", "w") as file:
+            yaml.dump(config, file)
+        assert get_config("organization") == "my org"
+
+        with open(".doing-cli-config.yaml", "w") as file:
+            yaml.dump({"organization": "yaml org"}, file)
+        assert get_config("organization") == "yaml org"
+
+
 def test_create_file(tmp_path: Path) -> None:
     """
     Test reading a config file.
