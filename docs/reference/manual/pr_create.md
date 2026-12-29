@@ -46,7 +46,7 @@ Using `user_aliases` set in the [config file](../../config/config_file.md):
     #     > added reviewers: 'John.Doe@company.com Jane.Doe@email.net'
     ```
 
-=== ".doing-cli-config.yml"
+=== ".doing-cli-config.yaml"
 
     ```yaml
     # ... other (required) config items...
@@ -67,7 +67,7 @@ Using `default_reviewers` set in the [config file](../../config/config_file.md):
     #     > added reviewers: 'John.Doe@company.com Jane.Doe@email.net'
     ```
 
-=== ".doing-cli-config.yml"
+=== ".doing-cli-config.yaml"
 
     ```yaml
     # ... other (required) config items...

@@ -42,7 +42,7 @@ Setting custom defaults in the config file:
     # .   > assigned 5 story points
     ```
 
-=== ".doing-cli-config.yml"
+=== ".doing-cli-config.yaml"
 
     ```yaml
     # ... other (required) config items...
@@ -67,7 +67,7 @@ Overriding the existing config using environment variables:
     #     > added assignee 'jane@company.com'
     ```
 
-=== ".doing-cli-config.yml"
+=== ".doing-cli-config.yaml"
 
     ```yaml
     # ... other (required) config items...
@@ -87,7 +87,7 @@ Using `user_aliases` set in the [config file](../../config/config_file.md):
     #     > added assignee 'john.doe@domain.com'
     ```
 
-=== ".doing-cli-config.yml"
+=== ".doing-cli-config.yaml"
 
     ```yaml
     # ... other (required) config items...

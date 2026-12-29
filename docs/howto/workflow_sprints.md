@@ -10,6 +10,6 @@ Note that [`doing list`](../reference/manual/list.md) will show all active issue
 
 ## Changing sprints
 
-If you [create a new sprint](https://docs.microsoft.com/en-us/azure/devops/organizations/settings/set-iteration-paths-sprints?view=azure-devops&tabs=browser), you will have to update the `.doing-cli-config.yml` file as well.
+If you [create a new sprint](https://docs.microsoft.com/en-us/azure/devops/organizations/settings/set-iteration-paths-sprints?view=azure-devops&tabs=browser), you will have to update the `.doing-cli-config.yaml` file as well.
 
 If you have a frequent sprint schedule, or don't want new issues to enter your sprint, you can specify a higher level iteration path instead (so *`<projectname>/<teamname>`* instead of *`<projectname>/<teamname>/<sprint name>`*). `doing list` will still show all active items under the iteration path, and you can use the backlog management (open quickly via `doing open sprint`) to manually manage the work items in your current sprint.

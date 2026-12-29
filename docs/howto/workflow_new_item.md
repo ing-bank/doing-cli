@@ -53,7 +53,7 @@ This automates a lot of clicking in the Azure Devops web portal and even runs gi
 
 ## Using aliases
 
-To avoid having to type the emailadresses of your teammates every time (which are case sensitive in Azure), you can setup aliases in your `.doing-cli-config.yml` (see also [config file](../config/config_file.md) reference):
+To avoid having to type the emailadresses of your teammates every time (which are case sensitive in Azure), you can setup aliases in your `.doing-cli-config.yaml` (see also [config file](../config/config_file.md) reference):
 
 === "using aliases"
 
@@ -63,7 +63,7 @@ To avoid having to type the emailadresses of your teammates every time (which ar
     doing workon "fix bug" --reviewers "john jane"
     ```
 
-=== ".doing-cli-config.yml"
+=== ".doing-cli-config.yaml"
 
     ```yaml
     # ... other config items ...
@@ -86,7 +86,7 @@ By default the work item is created with `--type` 'User Story'. There a lot of [
 
 Setting a different default can by done via the [config file](../config/config_file.md). It makes sense to do this immediately for [`doing workon`](../reference/manual/workon.md) as well.
 
-=== ".doing-cli-config.yml"
+=== ".doing-cli-config.yaml"
 
     ```yaml
     defaults:
